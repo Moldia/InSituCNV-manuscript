@@ -1,0 +1,3 @@
+# Large regenerable outputs
+results/k*/
+*.h5ad

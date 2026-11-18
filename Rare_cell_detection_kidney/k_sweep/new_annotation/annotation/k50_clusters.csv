@@ -1,0 +1,36 @@
+resolution,cluster,n_cells,top_cell_type,chosen,label,reason
+0.1,0,149493,Proximal tubule,yes,normal,Augusta 2026-10-26 (new annotation); no tumour cluster
+0.1,1,36337,Thick ascending limb,yes,normal,Augusta 2026-10-26 (new annotation); no tumour cluster
+0.1,2,10659,Collecting duct / epithelial progenitor-like,yes,normal,Augusta 2026-10-26 (new annotation); no tumour cluster
+0.1,3,9994,Collecting duct principal,yes,normal,Augusta 2026-10-26 (new annotation); no tumour cluster
+0.1,4,9309,Fibroblasts / pericytes,yes,normal,Augusta 2026-10-26 (new annotation); no tumour cluster
+0.1,5,7011,Macrophages,yes,normal,Augusta 2026-10-26 (new annotation); no tumour cluster
+0.1,6,2957,Podocytes,yes,normal,Augusta 2026-10-26 (new annotation); no tumour cluster
+0.1,7,646,Fibroblasts / pericytes,yes,normal,Augusta 2026-10-26 (new annotation); no tumour cluster
+0.3,0,74693,Proximal tubule,,,
+0.3,1,43229,Thick ascending limb,,,
+0.3,2,36153,Thick ascending limb,,,
+0.3,3,25639,Endothelial cells,,,
+0.3,4,13457,Fibroblasts / pericytes,,,
+0.3,5,11244,Collecting duct / epithelial progenitor-like,,,
+0.3,6,9993,Collecting duct principal,,,
+0.3,7,8030,Macrophages,,,
+0.3,8,3252,Podocytes,,,
+0.3,9,701,Fibroblasts / pericytes,,,
+0.3,10,15,Thick ascending limb,,,
+0.5,0,60919,Proximal tubule,,,
+0.5,1,35034,Thick ascending limb,,,
+0.5,2,34158,Thick ascending limb,,,
+0.5,3,23606,Fibroblasts / pericytes,,,
+0.5,4,19691,Endothelial cells,,,
+0.5,5,11841,Collecting duct / epithelial progenitor-like,,,
+0.5,6,10676,Distal convoluted / connecting tubule,,,
+0.5,7,9914,Collecting duct principal,,,
+0.5,8,8297,Macrophages,,,
+0.5,9,7246,Fibroblasts / pericytes,,,
+0.5,10,3293,Podocytes,,,
+0.5,11,850,Thick ascending limb,,,
+0.5,12,682,Fibroblasts / pericytes,,,
+0.5,13,139,Macrophages,,,
+0.5,14,44,Macrophages,,,
+0.5,15,16,Thick ascending limb,,,

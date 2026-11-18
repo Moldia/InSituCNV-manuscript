@@ -1,0 +1,21 @@
+resolution,cluster,n_cells,top_cell_type,chosen,label,reason
+0.1,0,206556,Thick ascending limb,yes,normal,Augusta 2026-10-26 (new annotation)
+0.1,1,10089,Collecting duct / epithelial progenitor-like,yes,normal,Augusta 2026-10-26 (new annotation)
+0.1,2,9742,Collecting duct principal,yes,normal,Augusta 2026-10-26 (new annotation)
+0.1,3,19,ccRCC tumour epithelial,yes,tumour,Augusta 2026-10-26 (new annotation)
+0.3,0,79433,Proximal tubule,,,
+0.3,1,76468,Thick ascending limb,,,
+0.3,2,46000,Fibroblasts / pericytes,,,
+0.3,3,10616,Collecting duct / epithelial progenitor-like,,,
+0.3,4,10237,Collecting duct principal,,,
+0.3,5,3632,Podocytes,,,
+0.3,6,20,ccRCC tumour epithelial,,,
+0.5,0,50161,Thick ascending limb,,,
+0.5,1,44072,Proximal tubule,,,
+0.5,2,38422,Proximal tubule,,,
+0.5,3,36934,Fibroblasts / pericytes,,,
+0.5,4,33852,Distal convoluted / connecting tubule,,,
+0.5,5,11442,Collecting duct / epithelial progenitor-like,,,
+0.5,6,7714,Macrophages,,,
+0.5,7,3789,Podocytes,,,
+0.5,8,20,ccRCC tumour epithelial,,,

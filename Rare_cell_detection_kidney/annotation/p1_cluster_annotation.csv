@@ -1,0 +1,17 @@
+cluster,n_p1n1,n_p1t1,top_markers,suggested_lvl3,second_best,suggested_lvl1,lvl3,lvl1
+0,27328,18,"UMOD, ATP1A1, CDH16, SLC9A3, SERPINA5, EGF, SCNN1A, CGNL1",Thick ascending limb,Collecting duct intercalated,Epithelial,Thick ascending limb,Epithelial
+1,35679,0,"UMOD, ATP1A1, SLC9A3, ATP5F1A, CYFIP2, EGF, IDH2, SCNN1A",Thick ascending limb,Fibroblasts,Epithelial,Thick ascending limb,Epithelial
+2,53898,696,"ZNF683, ANPEP, ICOSLG, LRP2, PDZK1, KCNJ15, BHMT, CUBN",Proximal tubule,Thick ascending limb,Epithelial,Proximal tubule,Epithelial
+3,12394,2602,"STAB1, CD163, CD14, MRC1, CSF1R, F13A1, MSR1, SLCO2B1",Macrophages,Fibroblasts,Immune,Macrophages,Immune
+4,18913,183,"SHANK3, EPAS1, NOTCH4, HSPG2, APP, ENG, PECAM1, EGFL7",Endothelial,Podocytes,Stromal,Endothelial cells,Stromal
+5,24147,125,"CDH16, CALB1, ATP1A1, ATP6V1B1, HSD11B2, SCNN1A, SERPINA5, EPCAM",Distal convoluted tubule,Collecting duct intercalated,Epithelial,Distal convoluted / connecting tubule,Epithelial
+6,10147,0,"HSD11B2, CDH16, EPCAM, SCNN1G, AIF1L, L1CAM, PFKFB3, CDH1",Collecting duct principal,Collecting duct intercalated,Epithelial,Collecting duct principal,Epithelial
+7,10988,0,"PROM1, AIF1L, PKHD1, BCAM, HNF1B, PFKFB3, EPCAM, NTN4",Thick ascending limb,Proximal tubule,Epithelial,Collecting duct / epithelial progenitor-like,Epithelial
+8,26377,270,"CCN2, AEBP1, PALLD, THBS1, MYH9, PDGFRA, ENG, PDGFRB",Fibroblasts,Pericytes / vSMC,Stromal,Fibroblasts / pericytes,Stromal
+9,269,2040,"DERL3, XBP1, PIM2, MZB1, TENT5C, POU2AF1, CD79A, FCRL5",B / plasma cells,ccRCC tumour,Immune,Plasma cells,Immune
+10,2410,31426,"CD3E, CXCR4, ITGAL, JAK3, ACAP1, ITGB2, ADGRE5, IKZF3",T cells,ccRCC tumour,Immune,T cells,Immune
+11,88,27349,"CD14, CD163, GRN, CD4, SLCO2B1, ITGB2, STAB1, CTSL",Macrophages,ccRCC tumour,Immune,Macrophages / TAMs,Immune
+12,60,115587,"APOL1, ANGPTL4, SLC2A1, IRS2, P4HB, NDRG1, LAMB3, LOX",ccRCC tumour,B / plasma cells,Epithelial,ccRCC tumour epithelial,Epithelial
+13,818,20,"ZNF683, HPD, FUT2, DAO, SLC22A8, TM4SF5, SSTR4, SCGB1D1",Distal convoluted tubule,Proximal tubule,Epithelial,Proximal tubule,Epithelial
+14,97,20327,"COL4A1, COL4A2, MCAM, FSTL1, COL18A1, MYH9, ENG, PLVAP",Endothelial,Pericytes / vSMC,Stromal,Endothelial / perivascular,Stromal
+15,2793,0,"PODXL, NPNT, NDNF, MME, BCAM, PLA2R1, IGFBP2, TYRO3",Podocytes,ccRCC tumour,Epithelial,Podocytes,Epithelial

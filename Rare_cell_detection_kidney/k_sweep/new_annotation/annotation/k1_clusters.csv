@@ -1,0 +1,24 @@
+resolution,cluster,n_cells,top_cell_type,chosen,label,reason
+0.1,0,222166,Thick ascending limb,yes,normal,Augusta 2026-10-26 (new annotation); no tumour cluster
+0.1,1,3801,Proximal tubule,yes,normal,Augusta 2026-10-26 (new annotation); no tumour cluster
+0.1,2,439,Proximal tubule,yes,normal,Augusta 2026-10-26 (new annotation); no tumour cluster
+0.3,0,108828,Thick ascending limb,,,
+0.3,1,106850,Proximal tubule,,,
+0.3,2,5880,Proximal tubule,,,
+0.3,3,4409,Proximal tubule,,,
+0.3,4,439,Proximal tubule,,,
+0.5,0,57298,Thick ascending limb,,,
+0.5,1,30750,Proximal tubule,,,
+0.5,2,21141,Proximal tubule,,,
+0.5,3,16394,Thick ascending limb,,,
+0.5,4,15699,Proximal tubule,,,
+0.5,5,15600,Fibroblasts / pericytes,,,
+0.5,6,14885,Thick ascending limb,,,
+0.5,7,14468,Fibroblasts / pericytes,,,
+0.5,8,12230,Proximal tubule,,,
+0.5,9,10217,Proximal tubule,,,
+0.5,10,5232,Proximal tubule,,,
+0.5,11,4297,Proximal tubule,,,
+0.5,12,3881,Proximal tubule,,,
+0.5,13,3874,Thick ascending limb,,,
+0.5,14,440,Proximal tubule,,,
