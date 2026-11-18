@@ -1,0 +1,319 @@
+sample_id: "1105BL"
+input_path: "../Breast_cancer_Xenium5K/01_InSituCNV/data/1105_BL.h5ad"
+results_dir: "./results"
+
+python_executable: "/home/augusta/anaconda3/envs/insitucnv_env/bin/python"
+rscript_executable: "/home/augusta/anaconda3/envs/cnv-r-methods/bin/Rscript"
+counts_layer: "raw_counts"
+continue_on_error: true
+
+# This annotation is created only in the run-scoped prepared copy. The source
+# h5ad remains immutable, and WES is not used to derive the labels.
+benchmark_annotation:
+  source_column: "cell_type_oct25"
+  tumor_values: ["Epithelial"]
+  status_column: "benchmark_status"
+  # Reference for symbol -> Ensembl mapping of the shared var table (the source
+  # panel h5ad has gene symbols only). Used by SpatialInferCNV's gene-order match.
+  gene_annotation_h5ad: "../Breast_cancer_Xenium5K/01_InSituCNV/data/maynard2020_3k.h5ad"
+
+evaluation_profile:
+  obs_column: "benchmark_status"
+  obs_values: ["tumor"]
+
+resources:
+  # The host has 32 logical CPUs. Every method is confined to this same set;
+  # explicit method thread/process parameters remain recorded separately.
+  cpu_affinity: "0-23"
+  thread_limit: 4
+  sample_interval_seconds: 0.5
+
+# Setup-only smoke-test invariants. These audit the adapters and deterministic
+# sampling/filter previews; they are not model parameters.
+setup_validation:
+  shared:
+    n_obs: 19413
+    n_vars: 5099
+    benchmark_annotation.counts.tumor: 6056
+    benchmark_annotation.counts.normal: 13357
+  starch:
+    n_cells_selected_before_native_spot_filter: 5000
+    n_cells_starch: 5000
+    n_genes_passing_native_support_filter: 2389
+    n_normal_cells: 3440
+  stmut_native:
+    n_cells_input: 19413
+    n_genes_input: 5090
+    n_genes_dropped_missing_ensembl: 9
+    n_cells_meeting_effective_filter_cutoff: 128
+  stmut_panel200:
+    n_cells_input: 19413
+    n_genes_input: 5090
+    n_genes_dropped_missing_ensembl: 9
+    n_cells_meeting_effective_filter_cutoff: 15046
+  highspaclone:
+    n_cells: 19413
+    n_genes: 5099
+    n_malignant: 6056
+  slidecna:
+    n_cells: 19413
+    n_genes: 5099
+    n_malignant: 6056
+
+# Method order is execution order. Phase 1 never launches SpatialInferCNV.
+methods:
+  insitucnv:
+    enabled: true
+    phases: ["phase1"]
+    adapter: "insitucnv"
+    comparison_tier: "xenium_relevant"
+    support_class: "native_iST_method"
+    parameter_changes: []
+    params:
+      counts_layer: "raw_counts"
+      gene_annotation_h5ad: "../Breast_cancer_Xenium5K/01_InSituCNV/data/maynard2020_3k.h5ad"
+      reference_key: "cell_type_oct25"
+      reference_values: ["T_cells", "B_cells", "Myeloid", "Plasma", "Fibroblast", "Endothelial", "Adipocytes", "PVLs"]
+      target_sum: 10000
+      smooth_neighbors: 100
+      window_size: 60
+      step: 10
+      lfc_clip: 4
+
+  infercnvpy:
+    enabled: true
+    phases: ["phase1"]
+    adapter: "infercnvpy"
+    comparison_tier: "xenium_relevant"
+    support_class: "expression_CNV_base_method_InSituCNV_extends"
+    parameter_changes:
+      - "plain infercnvpy: no expression smoothing; infercnvpy's own default parameters"
+    params:
+      # infercnvpy run with its package defaults (window_size 100, lfc_clip 3,
+      # step 10, dynamic_threshold 1.5, chrX/chrY excluded) and no InSituCNV
+      # smoothing. A fair 'infercnvpy as shipped' baseline. It differs from
+      # InSituCNV in window (100 vs 60), lfc_clip (3 vs 4) and the smoothing step;
+      # the isolated smoothing effect at fixed window 60 is in the manuscript's
+      # denoising comparison (Supp Fig 1). The reference cell types are required
+      # input, not a tuned parameter.
+      gene_annotation_h5ad: "../Breast_cancer_Xenium5K/01_InSituCNV/data/maynard2020_3k.h5ad"
+      reference_key: "cell_type_oct25"
+      reference_values: ["T_cells", "B_cells", "Myeloid", "Plasma", "Fibroblast", "Endothelial", "Adipocytes", "PVLs"]
+      target_sum: 10000
+      window_size: 100
+      step: 10
+      lfc_clip: 3
+
+  copykat_py:
+    enabled: true
+    phases: ["phase1"]
+    adapter: "copykat_py"
+    comparison_tier: "xenium_relevant"
+    support_class: "author_demonstrated_Xenium_whole_transcript_targeted_panel_caveat"
+    parameter_changes: []
+    params:
+      source_dir: "./external/Copykat_python"
+      expected_revision: "c2390e8a46e21fb42aa06f05839900c0f12564c5"
+      python_executable: "/home/augusta/anaconda3/envs/copykat-py/bin/python"
+      counts_layer: "raw_counts"
+      n_cores: 4
+
+  copykat_r:
+    enabled: true
+    phases: ["phase1"]
+    adapter: "copykat_r"
+    comparison_tier: "compatibility"
+    support_class: "scRNA_count_matrix_compatible_targeted_Xenium_out_of_domain"
+    parameter_changes: []
+    params:
+      source_dir: "./external/copykat"
+      expected_revision: "01924c0999bb660064da8d3e1561615ac6efb76f"
+      rscript_executable: "/home/augusta/anaconda3/envs/cnv-r-methods/bin/Rscript"
+      n_cores: 4
+
+  scevan:
+    enabled: true
+    phases: ["phase1"]
+    adapter: "scevan"
+    comparison_tier: "compatibility"
+    support_class: "scRNA_count_matrix_compatible_targeted_Xenium_out_of_domain"
+    parameter_changes: []
+    params:
+      source_dir: "./external/SCEVAN"
+      expected_revision: "5a49b88ac9445eeffcebb95404e3190992faac04"
+      rscript_executable: "/home/augusta/anaconda3/envs/cnv-r-methods/bin/Rscript"
+      n_cores: 4
+
+  # highSpaClone and SlideCNA (decision D11): same parameters as the rare-cell
+  # runs (Rare_cell_detection/04b, 04c). Profiles = log2 of the mean ratio to
+  # the reference, per gene (scripts/standardize_spatial_r_methods.py).
+  highspaclone:
+    enabled: true
+    phases: ["setup", "phase1"]
+    adapter: "highspaclone"
+    comparison_tier: "xenium_relevant"
+    support_class: "author_demonstrated_Xenium_spatial_method"
+    parameter_changes:
+      - "native Xenium 5K panel without the tutorial's Tangram imputation (no matched scRNA-seq for 1105)"
+      - "bin profile mapped to genes: each gene takes the value of the nearest bin centre"
+    params:
+      source_dir: "./external/highSpaClone"
+      expected_revision: "78cf16f898f8adb9c922097eaf6239510037c020"
+      rscript_executable: "/home/augusta/anaconda3/envs/highspaclone/bin/Rscript"
+      counts_layer: "raw_counts"
+      cell_type_column: "cell_type_oct25"
+      gene_annotation_h5ad: "../Breast_cancer_Xenium5K/01_InSituCNV/data/maynard2020_3k.h5ad"
+      reference_values: ["T_cells", "B_cells", "Myeloid", "Plasma", "Fibroblast", "Endothelial", "Adipocytes", "PVLs"]
+      min_avg_expression: 0.01
+      min_gene_counts: 100
+      window_size: 101
+      step: 50
+      k: 2
+      lambda: 0.001
+      chunk_size: 5000
+
+  slidecna:
+    enabled: true
+    phases: ["setup", "phase1"]
+    adapter: "slidecna"
+    comparison_tier: "xenium_relevant"
+    support_class: "spatial_binning_method_slideseq_designed"
+    parameter_changes:
+      - "cells pre-labelled Malignant (benchmark tumour status) / Normal, as SlideCNA requires"
+      - "CNA scores per bin of ~12 cells; tumour profile = cell-weighted mean over Malignant bins"
+    params:
+      source_dir: "./external/SlideCNA"
+      expected_revision: "2ade0c630602d8afb0592aa792eb5849c2fe5e96"
+      rscript_executable: "/home/augusta/anaconda3/envs/slidecna/bin/Rscript"
+      counts_layer: "raw_counts"
+      cell_type_column: "cell_type_oct25"
+      gene_annotation_h5ad: "../Breast_cancer_Xenium5K/01_InSituCNV/data/maynard2020_3k.h5ad"
+      roll_mean_window: 101
+      avg_bead_per_bin: 12
+      pos_k: 55
+      ex_k: 1
+
+  starch:
+    # Excluded from the reported benchmark: STARCH is a spot-based hidden Markov
+    # random field. Running it on iST single cells required re-encoding Xenium
+    # coordinates as fake ST spot-column names AND a deterministic 5,000-cell
+    # subset (STARCH builds a dense cell x cell spatial matrix that does not
+    # scale). The adapter (scripts/run_starch.py) and this block are kept for
+    # transparency; set enabled: true to run it.
+    enabled: false
+    phases: ["setup", "phase1"]
+    adapter: "starch"
+    comparison_tier: "compatibility"
+    support_class: "unsupported_Xenium_platform_emulation"
+    parameter_changes:
+      - "Xenium coordinates encoded as STARCH ST spot-column names"
+      - "deterministic cell-type-stratified 5000-cell computational subset"
+      - "n_clusters set to the user-requested value 1"
+    params:
+      starch_dir: "./external/STARCH"
+      expected_revision: "b9c50f466ab67cc63e7b34a4ecc08413994ed5ce"
+      counts_layer: "raw_counts"
+      coordinate_key: "spatial"
+      coordinate_scale: "median_nn"
+      n_clusters: 1
+      beta_spot: 2.0
+      threads: 4
+      max_cells: 5000
+      overflow: "stratified_subsample"
+      subsample_obs_column: "cell_type_oct25"
+      normal_obs_column: "benchmark_status"
+      normal_obs_values: ["normal"]
+      seed: 0
+
+  stmut_native:
+    enabled: true
+    phases: ["setup", "phase1"]
+    adapter: "stmut"
+    comparison_tier: "compatibility"
+    support_class: "unsupported_Xenium_platform_emulation_native_QC"
+    parameter_changes:
+      - "AnnData converted to a VisiumHD-shaped input contract"
+      - "nonnumeric reversible adapter barcodes"
+      - "gene symbols mapped to Ensembl IDs with maynard2020_3k annotation; 9 unmapped genes dropped"
+    params:
+      source_dir: "./external/stmut-hires"
+      expected_revision: "5ad720638e5e6e66b402965bf736dab2b2098c65"
+      python_executable: "/home/augusta/anaconda3/envs/stmut-hires/bin/python"
+      counts_layer: "raw_counts"
+      gene_annotation_h5ad: "../Breast_cancer_Xenium5K/01_InSituCNV/data/maynard2020_3k.h5ad"
+      cluster_obs_column: "cell_type_oct25"
+      status_obs_column: "benchmark_status"
+      cores: 4
+      num_processes: 4
+      grouping_cutoff: 1000
+      window: 100
+      manual_cutoff: null
+
+  stmut_panel200:
+    enabled: true
+    phases: ["setup", "phase1"]
+    adapter: "stmut"
+    comparison_tier: "compatibility"
+    support_class: "unsupported_Xenium_platform_emulation_panel_adapted_sensitivity"
+    parameter_changes:
+      - "AnnData converted to a VisiumHD-shaped input contract"
+      - "nonnumeric reversible adapter barcodes"
+      - "gene symbols mapped to Ensembl IDs with maynard2020_3k annotation; 9 unmapped genes dropped"
+      - "documented manual_cutoff set to 200 detected genes without WES tuning"
+    params:
+      source_dir: "./external/stmut-hires"
+      expected_revision: "5ad720638e5e6e66b402965bf736dab2b2098c65"
+      python_executable: "/home/augusta/anaconda3/envs/stmut-hires/bin/python"
+      counts_layer: "raw_counts"
+      gene_annotation_h5ad: "../Breast_cancer_Xenium5K/01_InSituCNV/data/maynard2020_3k.h5ad"
+      cluster_obs_column: "cell_type_oct25"
+      status_obs_column: "benchmark_status"
+      cores: 4
+      num_processes: 4
+      grouping_cutoff: 1000
+      window: 100
+      manual_cutoff: 200
+
+  spatialinfercnv:
+    enabled: true
+    phases: ["spatial"]
+    deferred: true
+    deferred_reason: "Fresh SpatialInferCNV inference is intentionally postponed until Phase 1 is reviewed."
+    adapter: "spatialinfercnv"
+    comparison_tier: "compatibility"
+    support_class: "unsupported_Xenium_original_ST_or_Visium_workflow_emulation"
+    parameter_changes:
+      - "Xenium raw counts supplied through the original-ST count-matrix interface"
+    params:
+      source_dir: "./external/SpatialInferCNV"
+      expected_revision: "b131e6669d33ce763ec98e0bc502d3526327732f"
+      gene_order_file: "./external/SpatialInferCNV/UserGuide/UserGuideFiles/siCNV_GeneOrderFile.tsv"
+      rscript_executable: "/home/augusta/anaconda3/envs/SpatialInferCNV/bin/Rscript"
+      n_threads: 4
+
+wes:
+  enabled: true
+  path: "../../data_from_Kang/sample_selection/WES_PureCN/WES_PureCN_output.csv"
+  sample_id: "UE-2971-1105-0"
+  bin_size_bp: 10000000
+  min_genes_per_bin: 5
+  fixed_wes_threshold: 0.10
+  method_min_threshold: 0.0001
+  method_max_threshold: 1.0
+  sensitivity:
+    enabled: true
+    bin_sizes_bp: [5000000, 10000000, 20000000]
+    wes_thresholds: [0.05, 0.075, 0.10, 0.125, 0.15, 0.175, 0.20]
+    min_truth_events_per_class: 10
+
+plots:
+  enabled: true
+  insitucnv_result_name: "insitucnv"
+  starch_result_name: "starch"
+  insitucnv_clone_column: "benchmark_clone"
+  insitucnv_cnv_key: "X_cnv"
+  insitucnv_source_gene_window_size: 60
+  insitucnv_window_step: 10
+  formats: ["png", "pdf"]
+  dpi: 300
+  point_size: 0.8

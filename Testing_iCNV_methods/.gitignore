@@ -1,0 +1,30 @@
+# Vendored upstream method checkouts (pinned by revision in config_1105BL.yaml)
+external/
+
+# Benchmark run outputs — large, regenerable by run_benchmark.py.
+# The curated snapshots the analysis reads (analysis/data/, analysis/results/) are
+# kept local (patient-derived; see the repo-root .gitignore) and regenerated from the runs.
+/results/
+/work/
+
+# Caches / scratch
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.benchmarks/
+.cache/
+**/.ipynb_checkpoints/
+*.log
+
+# Report exports that are regenerable from the executed notebook
+analysis/REPORT.html
+analysis/REPORT_downsampling.html
+
+# Figure files for manuscript prep — regenerable; the executed notebook
+# embeds the same figures inline. PNG/PDF are also ignored repo-wide.
+analysis/figures/
+
+# Static Markdown export of an earlier report: kept local, not in the repo (W6)
+analysis/REPORT.md
+analysis/REPORT_files/
