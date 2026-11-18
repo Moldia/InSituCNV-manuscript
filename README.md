@@ -8,11 +8,11 @@ are described in the manuscript.
 
 | Folder | Manuscript |
 |---|---|
-| `Breast_cancer_Xenium5K/` | Fig 1, Fig 5; Supp Fig 1, 3, 10, 11 |
+| `Breast_cancer_Xenium5K/` | Fig 1, Fig 5; Supp Fig 1, 3, 9, 10 |
 | `Testing_iCNV_methods/` | Fig 2; Supp Fig 4; Supp Tables A, B |
 | `Rare_cell_detection/` (breast), `Rare_cell_detection_kidney/` (kidney), `Figure3_rare_cells/` (assembly) | Fig 3; Supp Fig 2, 5 |
 | `Colorectal_cancer_CosMxWTx/`, `Ovarian_cancer_Xenium5K/` | Fig 4; Supp Fig 3 |
-| `Evaluate_technical_constrains/` | Supp Fig 7, 8 |
+| `Evaluate_technical_constrains/` | Supp Fig 6, 7 |
 | `insitucnv/` | helper code used by the WES comparisons |
 
 ## Data availability

@@ -1,4 +1,4 @@
-# Evaluate technical constraints (Supp Fig 7, 8)
+# Evaluate technical constraints (Supp Fig 6, 7)
 
 Simulated CNV subclones in the lung organoid scRNA-seq data (see root README), with reduced read depth and real iST
 gene panels.
