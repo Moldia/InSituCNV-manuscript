@@ -1,0 +1,5 @@
+# Large regenerable outputs (CNV result objects)
+results/k_sweep/
+results/k_sweep_fixed/
+results/methods/
+*.h5ad

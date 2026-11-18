@@ -1,0 +1,32 @@
+resolution,cluster,n_cells,chosen,label,reason
+0.1,0,3817,,,
+0.1,1,2153,,,
+0.1,2,86,,,
+0.3,0,1991,yes,tumour,Augusta 2026-10-21: malignant CNV profile
+0.3,1,1686,yes,tumour,Augusta 2026-10-21: malignant CNV profile
+0.3,2,1202,yes,tumour,Augusta 2026-10-21: malignant CNV profile
+0.3,3,502,yes,tumour,Augusta 2026-10-21: malignant CNV profile
+0.3,4,341,yes,tumour,Augusta 2026-10-21: malignant CNV profile
+0.3,5,248,yes,tumour,Augusta 2026-10-21: malignant CNV profile
+0.3,6,86,yes,normal,Augusta 2026-10-21: normal cluster
+0.5,0,1597,,,
+0.5,1,1274,,,
+0.5,2,1175,,,
+0.5,3,893,,,
+0.5,4,534,,,
+0.5,5,497,,,
+0.5,6,86,,,
+1.0,0,884,,,
+1.0,1,749,,,
+1.0,2,716,,,
+1.0,3,626,,,
+1.0,4,588,,,
+1.0,5,564,,,
+1.0,6,466,,,
+1.0,7,376,,,
+1.0,8,352,,,
+1.0,9,248,,,
+1.0,10,222,,,
+1.0,11,127,,,
+1.0,12,90,,,
+1.0,13,48,,,
