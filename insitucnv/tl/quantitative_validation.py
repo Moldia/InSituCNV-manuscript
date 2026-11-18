@@ -37,6 +37,8 @@ def save_current_figure(output_dir, sample_name, stem, run_label=None, sample_pr
         run_label=run_label,
     )
     plt.gcf().savefig(path, format="pdf", bbox_inches="tight")
+    for ext in (".png", ".svg"):
+        plt.gcf().savefig(path.with_suffix(ext), bbox_inches="tight")
     return path
 
 
@@ -423,13 +425,13 @@ def select_validation_thresholds(
             }
         )
 
+    if not truth_rows:
+        raise ValueError("No valid truth thresholds found after AUC filtering.")
     truth_grid = (
         pd.DataFrame(truth_rows)
         .sort_values(["auc_mean", "auc_gain", "auc_loss"], ascending=False)
         .reset_index(drop=True)
     )
-    if truth_grid.empty:
-        raise ValueError("No valid truth thresholds found after AUC filtering.")
 
     truth_thr = float(truth_grid.iloc[0][truth_threshold_name])
     truth_labels = classify_symmetric(truth_values, truth_thr)
@@ -455,6 +457,8 @@ def select_validation_thresholds(
             }
         )
 
+    if not pred_rows:
+        raise ValueError("No valid prediction thresholds found.")
     pred_grid = (
         pd.DataFrame(pred_rows)
         .sort_values(["f1_mean", "f1_gain", "f1_loss", "accuracy_3class"], ascending=False)
@@ -1156,8 +1160,13 @@ def plot_multi_run_profile_lines(
     sample_name=None,
     run_label="all_runs",
     stem=None,
+    colors=None,
 ):
-    """Overlay the in situ profiles from multiple runs against the shared WES baseline."""
+    """Overlay the in situ profiles from multiple runs against the shared WES baseline.
+
+    ``colors``: optional {display_label: hex} mapping; runs not in the map fall
+    back to the viridis ramp.
+    """
     if not run_results:
         return None
 
@@ -1170,8 +1179,10 @@ def plot_multi_run_profile_lines(
     ax.plot(metric_df["x"], metric_df["wes_segmean"], color="black", linewidth=2.0, alpha=0.95, label="WES")
 
     palette = sns.color_palette("viridis", n_colors=len(sorted_runs))
-    for color, run in zip(palette, sorted_runs):
+    colors = colors or {}
+    for fallback, run in zip(palette, sorted_runs):
         label_value = run.get("display_label", run.get(parameter_name))
+        color = colors.get(label_value, fallback)
         label = f"{parameter_label}={label_value}"
         ax.plot(
             run["metric_df"]["x"],
@@ -1212,8 +1223,14 @@ def plot_multi_run_profile_stack(
     sample_name=None,
     run_label="all_runs",
     stem=None,
+    colors=None,
 ):
-    """Plot WES on top and each in situ run in its own panel below."""
+    """Plot WES on top and each in situ run in its own panel below.
+
+    ``colors``: optional {display_label: hex} mapping; when given, the per-panel
+    profile line and its y-label take the run's colour.
+    """
+    colors = colors or {}
     if not run_results:
         return None
 
@@ -1248,11 +1265,13 @@ def plot_multi_run_profile_stack(
         if label_value is None:
             label_value = int(value) if value is not None else run["run_label"]
 
+        line_color = colors.get(run.get("display_label"), "black")
         ax.fill_between(x, 0, y, where=(y >= 0), color="firebrick", alpha=0.30, interpolate=True)
         ax.fill_between(x, 0, y, where=(y <= 0), color="royalblue", alpha=0.30, interpolate=True)
-        ax.plot(x, y, color="black", linewidth=1.0, alpha=0.95)
+        ax.plot(x, y, color=line_color, linewidth=1.0, alpha=0.95)
         ax.axhline(0, color="gray", linewidth=0.8, linestyle="--")
-        ax.set_ylabel(f"{parameter_label}={label_value}", fontsize=13)
+        ax.set_ylabel(f"{parameter_label}={label_value}", fontsize=13,
+                      color=line_color if line_color != "black" else None)
         ax.set_title(f"in situ mean | {parameter_label}={label_value}", fontsize=15, pad=3)
         _style_genome_axis(ax, axis["offsets"], axis["chr_midpoints"], x, show_xticklabels=ax is axes[-1])
 

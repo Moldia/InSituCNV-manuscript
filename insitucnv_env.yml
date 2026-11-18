@@ -192,6 +192,7 @@ dependencies:
       - future==1.0.0
       - idna==3.10
       - igraph==0.11.9
+      - hmmlearn==0.3.3
       - infercnvpy==0.6.0
       - iniconfig==2.1.0
       - leidenalg==0.10.2

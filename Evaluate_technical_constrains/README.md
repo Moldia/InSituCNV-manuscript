@@ -1,44 +1,13 @@
-# Evaluate Technical Constraints
+# Evaluate technical constraints (Supp Fig 7, 8)
 
-This folder contains a complete workflow to benchmark insituCNV under controlled technical variation across multiple simulated CNV templates.
+Simulated CNV subclones in the lung organoid scRNA-seq data (see root README), with reduced read depth and real iST
+gene panels.
 
-## Scope
-- Generate multiple CNV template datasets (`T01..T10` or more).
-- Apply a fixed technical grid:
-  - count fractions: `100, 70, 50, 20, 10, 5, 3, 2, 1`
-  - gene panels: `all, 20000, 15000, 10000, 5000, 1000, 500`
-- Run inferCNV for each template-condition combination.
-- Compute and visualize performance metrics across all runs.
+## Run order (env `insitucnv_env`)
 
-## Run Contract
-Each condition is identified by `run_id` and tracked in `manifests/runs.csv`.  
-All downstream outputs (inference, metrics, logs, plots) are keyed by this `run_id`.
+1. `00_Load_base_dataset/` – base organoid AnnData.
+2. `01_Define_CNV_templates/` – CNV templates T01–T10 → `data/templates/`, `manifests/`.
+3. `02_Generate_template_datasets/` – one simulated AnnData per template.
+4. `revision_2026/` – depth and panel constraints, InSituCNV runs, metrics, Supp figures (see its README).
 
-## Folder Layout
-- `00_Load_base_dataset/`: load and standardize the base organoid AnnData.
-- `01_Define_CNV_templates/`: define CNV templates and subclone structures.
-- `02_Generate_template_datasets/`: generate one full-gene simulated AnnData per template.
-- `03_Apply_technical_variations/`: create run-level inputs with panel/count constraints.
-- `04_Run_inferCNV/`: run inferCNV in batch; includes rerun notebook for failed/missing runs.
-- `05_Compute_metrics/`: compute ARI, NMI, F1, AUC, PR in resumable batch mode.
-- `06_Visualize_results/`: generate completeness plots and performance summaries.
-- `config/`: experiment settings (technical grid and defaults).
-- `manifests/`: template/run registries and metadata.
-- `data/`: template, intermediate, and run-level `.h5ad` files.
-- `results/`: logs, metrics tables, and plots.
-- `scripts/`: reusable helper scripts.
-
-## Minimal Execution Order
-1. Build templates: `01_Define_CNV_templates`.
-2. Generate template AnnDatas: `02_Generate_template_datasets`.
-3. Apply technical constraints and create run inputs: `03_Apply_technical_variations`.
-4. Run inferCNV for all runs: `04_Run_inferCNV`.
-5. Compute metrics: `05_Compute_metrics`.
-6. Visualize and export summary outputs: `06_Visualize_results`.
-
-## Main Output Files
-- `manifests/templates.csv`
-- `manifests/runs.csv`
-- `results/logs/run_status.csv`
-- `results/metrics/metrics_master.csv`
-- `results/plots/summary/*`
+`config/technical_grid.yaml` holds the count fractions and seed reused by `revision_2026/config_revision.yaml`.
